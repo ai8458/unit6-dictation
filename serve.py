@@ -21,9 +21,9 @@ def index():
     return send_from_directory(ROOT, "index.html")
 
 
-@app.get("/photo-grading.js")
-def grading_script():
-    return send_from_directory(ROOT, "photo-grading.js")
+@app.get('/<any("photo-grading.js","lesson-import.js"):script>')
+def client_script(script):
+    return send_from_directory(ROOT, script)
 
 
 @app.get("/unit7-audio/<int:number>.wav")

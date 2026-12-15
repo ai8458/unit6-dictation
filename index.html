@@ -131,19 +131,6 @@
     .settings input:focus-visible { outline: 3px solid #498662; outline-offset: 2px; }
 
     .writing { padding: 19px 21px 20px; }
-    .writing-label { display: block; margin-bottom: 7px; font-size: .94rem; font-weight: 750; }
-    .writing textarea {
-      display: block;
-      width: 100%;
-      min-height: 84px;
-      padding: 10px 12px;
-      border: 1px solid #dfe3d8;
-      border-radius: 10px;
-      color: #1b2b23;
-      background: #f9f9f4;
-      resize: vertical;
-    }
-    .writing textarea::placeholder { color: #606e61; }
     .answer { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: #edf2e5; }
     .answer h2 { margin: 0 0 4px; font-size: .83rem; color: #46604b; }
     .answer p { margin: 0; font-size: 1.05rem; font-weight: 650; white-space: pre-line; }
@@ -224,7 +211,7 @@
     <div class="intro">
       <p class="unit" id="unit" lang="en">UNIT 7</p>
       <h1 id="lesson-title">第一次默写</h1>
-      <p>听中文，在纸上或下方写出英文。</p>
+      <p>听播报，在纸上默写。</p>
     </div>
 
     <div class="layout">
@@ -270,8 +257,6 @@
         </div>
 
         <div class="writing">
-          <label for="draft" class="writing-label">写出英文</label>
-          <textarea id="draft" rows="2" placeholder="在此输入，或直接写在纸上" lang="en" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
           <div class="answer" id="answer" hidden>
             <h2>参考答案</h2>
             <p id="english" lang="en"></p>
@@ -302,7 +287,16 @@
         </div>
       </aside>
     </div>
-    <section class="card photo-grader" aria-labelledby="photo-title">
+    <section class="card photo-grader" aria-labelledby="import-title">
+      <h2 id="import-title">导入默写材料</h2>
+      <p>选择题目清单的图片、PDF 或 UTF-8 TXT。每题一行，最好标上题号；中英对照时播报中文，单语材料直接播报原文。文件在浏览器内处理，不会上传。</p>
+      <form id="import-form">
+        <input id="import-file" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,.txt" aria-label="选择默写材料" required>
+        <button id="import-submit" type="submit">生成听写练习</button>
+      </form>
+      <p id="import-status" role="status"></p>
+    </section>
+    <section class="card photo-grader" id="photo-section" aria-labelledby="photo-title" hidden>
       <h2 id="photo-title">照片批改</h2>
       <p>拍摄当前单元的答题纸。请写清题号（如「1.」），按顺序单栏书写，再上传一张清晰的照片。照片只在本机识别。</p>
       <form id="photo-form">
@@ -382,6 +376,7 @@
   "data:audio/mpeg;base64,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XJaqauyTA0SFio0NCWCrGEYlDQV8//NkxOkbO04pThhH6Qo4WNTx4sHZVy2XdqwFgVFMQQCA4hSXq1lREMh8gRwnB0tQ1axQQJ0MmVgdR8+y/+atbLLLLSMmmjTij43NmjS2drzf3bcZ///////9ypJAooULMuLh2KuNmpOLLi83Kdv//s0aXFxuVLf/KmjSirBMy7rFRbi4riotlgmIwy7/KhUW//NkxP8i+roEAEjM5Go8WFhGZqVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxPQd4rW4REjMnFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"
 ]</script>
   <script src="photo-grading.js"></script>
+  <script src="lesson-import.js"></script>
   <script>
     const byId = (id) => document.getElementById(id);
     const readData = (id) => JSON.parse(byId(id).textContent);
@@ -392,7 +387,6 @@
         questions: unit7Questions,
         recordings: unit7Questions.map((_, index) => `./unit7-audio/${index + 1}.wav`),
         wordCount: 10,
-        drafts: new Map(),
         checked: new Set(),
         current: 0,
       },
@@ -401,7 +395,6 @@
         questions: readData('unit6-questions'),
         recordings: readData('recordings'),
         wordCount: 6,
-        drafts: new Map(),
         checked: new Set(),
         current: 0,
       },
@@ -413,8 +406,8 @@
     let playback;
     let gapTimer;
     let gapTicker;
+    let speaking = false;
 
-    const draft = byId('draft');
     const check = byId('check');
     const chineseToggle = byId('show-chinese');
     const playButton = byId('play');
@@ -425,15 +418,23 @@
     const next = byId('next');
     const numberLabel = (index) => `第 ${index + 1} 题`;
     const resetPhotoGrading = createPhotoGrader(byId);
+    const importForm = byId('import-form');
+    const importSubmit = byId('import-submit');
+    const importStatus = byId('import-status');
+    const setImportStatus = (message) => { importStatus.textContent = message; };
 
     function selectLesson() {
       stopPlayback();
       const unit = lessonSelect.value;
       lesson = lessons[unit];
       resetPhotoGrading(lesson.questions);
-      byId('unit').textContent = `UNIT ${unit}`;
+      const imported = unit === 'imported';
+      byId('photo-section').hidden = imported || !['127.0.0.1', 'localhost'].includes(location.hostname);
+      byId('unit').textContent = imported ? '自定义练习' : `UNIT ${unit}`;
+      byId('words-title').textContent = imported ? '导入题目' : '单词与短语';
+      byId('sentences').parentElement.hidden = imported;
       byId('lesson-title').textContent = lesson.title;
-      document.title = `Unit ${unit} · ${lesson.title}`;
+      document.title = imported ? `${lesson.title} · 英语默写` : `Unit ${unit} · ${lesson.title}`;
       const words = byId('words');
       const sentences = byId('sentences');
       words.replaceChildren();
@@ -459,8 +460,10 @@
 
     function renderProgress() {
       const { checked, current, questions } = lesson;
-      byId('progress').value = checked.size;
-      byId('progress-label').textContent = `已核对 ${checked.size} / ${questions.length} 题`;
+      byId('progress').value = lesson.recordings ? checked.size : current + 1;
+      byId('progress-label').textContent = lesson.recordings
+        ? `已核对 ${checked.size} / ${questions.length} 题`
+        : `当前第 ${current + 1} / ${questions.length} 题`;
       questionButtons.forEach((button, index) => {
         const reviewed = checked.has(index);
         button.classList.toggle('checked', reviewed);
@@ -471,7 +474,8 @@
 
     function setTranscript(visible) {
       chineseToggle.setAttribute('aria-expanded', String(visible));
-      chineseToggle.textContent = visible ? '隐藏中文' : '显示中文';
+      const text = lesson.recordings ? '中文' : '题目';
+      chineseToggle.textContent = visible ? `隐藏${text}` : `显示${text}`;
       byId('transcript').hidden = !visible;
     }
 
@@ -482,16 +486,18 @@
     }
 
     function renderQuestion() {
-      const { current, drafts, questions, wordCount } = lesson;
+      const { current, questions, wordCount } = lesson;
       const [chinese, english] = questions[current];
       byId('item-number').replaceChildren(`${numberLabel(current)} `);
       const total = document.createElement('span');
       total.textContent = `/ 共 ${questions.length} 题`;
       byId('item-number').append(total);
-      byId('item-type').textContent = current < wordCount ? '单词与短语' : '句子与对话';
+      byId('item-type').textContent = lesson.recordings
+        ? (current < wordCount ? '单词与短语' : '句子与对话')
+        : '自定义练习';
       byId('transcript').textContent = chinese;
       byId('english').textContent = english;
-      draft.value = drafts.get(current) ?? '';
+      check.hidden = !english;
       previous.disabled = current === 0;
       next.disabled = current === questions.length - 1;
       setTranscript(false);
@@ -501,7 +507,7 @@
 
     function setPlayer(active, message = '') {
       playButton.dataset.active = String(active);
-      byId('play-label').textContent = active ? '停止播放' : '播放中文';
+      byId('play-label').textContent = active ? '停止播放' : '播放题目';
       byId('play-status').textContent = message;
     }
 
@@ -510,12 +516,18 @@
       playback = undefined;
       clearTimeout(gapTimer);
       clearInterval(gapTicker);
+      gapTimer = undefined;
       audio.pause();
+      if (speaking) {
+        speaking = false;
+        speechSynthesis.cancel();
+      }
       setPlayer(false);
     }
 
     function waitForNext() {
-      const answer = lesson.questions[lesson.current][1];
+      const [prompt, english] = lesson.questions[lesson.current];
+      const answer = english || prompt;
       const writingLength = answer.match(/[\p{L}\p{N}]/gu)?.length ?? 0;
       const gapSeconds = gap.value === 'auto'
         ? Math.min(90, Math.max(8, Math.ceil(5 + writingLength * 0.6)))
@@ -549,9 +561,11 @@
       const showError = () => {
         if (controller.signal.aborted) return;
         stopPlayback();
-        setPlayer(false, '音频播放失败，请重试或显示中文。');
+        setPlayer(false, '播报失败，请检查浏览器语音设置，或显示题目。');
       };
-      audio.addEventListener('ended', () => {
+      const finish = () => {
+        if (controller.signal.aborted) return;
+        speaking = false;
         if (!continuous.checked || lesson.current === lesson.questions.length - 1) {
           setPlayer(false, continuous.checked ? '连播结束' : '已播完，可再听一遍');
           controller.abort();
@@ -559,12 +573,33 @@
           return;
         }
         waitForNext();
-      }, options);
+      };
+      setPlayer(true, '正在播报题目');
+      if (!lesson.recordings) {
+        const [prompt, , spoken, meta] = lesson.questions[lesson.current];
+        const lang = meta?.lang ?? 'zh-CN';
+        const voice = globalThis.speechSynthesis?.getVoices()
+          .find((item) => item.localService && item.lang.toLowerCase().startsWith(lang.split('-')[0]));
+        if (!voice) {
+          stopPlayback();
+          setPlayer(false, `未找到${lang.startsWith('zh') ? '中文' : '英文'}本机语音。请先在系统里安装对应语音，再重试。`);
+          return;
+        }
+        const utterance = new SpeechSynthesisUtterance(spoken ?? prompt);
+        utterance.voice = voice;
+        utterance.lang = lang;
+        utterance.rate = Number(speed.value);
+        utterance.onend = finish;
+        utterance.onerror = showError;
+        speaking = true;
+        speechSynthesis.speak(utterance);
+        return;
+      }
+      audio.addEventListener('ended', finish, options);
       audio.addEventListener('error', showError, options);
       audio.src = lesson.recordings[lesson.current];
       audio.defaultPlaybackRate = Number(speed.value);
       audio.playbackRate = Number(speed.value);
-      setPlayer(true, '正在播报中文');
       audio.play().catch(showError);
     }
 
@@ -585,17 +620,16 @@
     });
     continuous.addEventListener('change', () => {
       byId('gap-setting').hidden = !continuous.checked;
-      if (!continuous.checked && audio.ended && playback) stopPlayback();
+      if (!continuous.checked && gapTimer !== undefined) stopPlayback();
     });
     gap.addEventListener('change', () => {
-      if (!audio.ended || !playback) return;
+      if (gapTimer === undefined) return;
       clearTimeout(gapTimer);
       clearInterval(gapTicker);
       waitForNext();
     });
     previous.addEventListener('click', () => goTo(lesson.current - 1));
     next.addEventListener('click', () => goTo(lesson.current + 1));
-    draft.addEventListener('input', () => lesson.drafts.set(lesson.current, draft.value));
     chineseToggle.addEventListener('click', () => setTranscript(byId('transcript').hidden));
     check.addEventListener('click', () => {
       const reveal = byId('answer').hidden;
@@ -605,6 +639,36 @@
     });
 
     lessonSelect.addEventListener('change', selectLesson);
+    globalThis.speechSynthesis?.getVoices();
+    importForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const file = byId('import-file').files[0];
+      if (!file || importSubmit.disabled) return;
+      importSubmit.disabled = true;
+      setImportStatus('正在读取材料…');
+      try {
+        const { questions, skipped } = parseLesson(await extractLesson(file, setImportStatus));
+        if (!questions.length) throw new Error('没有识别到可播报的题目，请检查文件内容或换一张清晰图片。');
+        if (questions.length > 200) throw new Error('一次最多导入 200 题，请拆分材料后再试。');
+        const title = file.name.replace(/\.[^.]+$/u, '') || '导入材料';
+        lessons.imported = { title, questions, wordCount: questions.length, checked: new Set(), current: 0 };
+        let option = lessonSelect.querySelector('[value="imported"]');
+        if (!option) {
+          option = new Option('自定义练习', 'imported');
+          lessonSelect.add(option);
+        }
+        lessonSelect.value = 'imported';
+        selectLesson();
+        const suffix = skipped ? `跳过 ${skipped} 段无法识别的内容。` : '';
+        setImportStatus(`已生成 ${questions.length} 题。${suffix}播放前可用“显示题目”核对识别结果。`);
+        playButton.focus();
+      } catch (error) {
+        console.error('Lesson import failed:', error);
+        setImportStatus(`导入失败：${error.message}`);
+      } finally {
+        importSubmit.disabled = false;
+      }
+    });
     selectLesson();
   </script>
 </body>
