@@ -1,0 +1,4 @@
+exclude:
+  - README.md
+  - requirements.txt
+  - serve.py
